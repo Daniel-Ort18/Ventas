@@ -1,0 +1,21 @@
+{
+  "buildCommand": "npm install",
+  "framework": "nodejs",
+  "functions": {
+    "routes": [
+      {
+        "src": "/(.*)",
+        "dest": "server.js"
+      }
+    ]
+  },
+  "env": {
+    "PORT": "5000",
+    "NODE_ENV": "production",
+    "FIREBASE_API_KEY": "@firebase_api_key",
+    "FIREBASE_AUTH_DOMAIN": "@firebase_auth_domain",
+    "FIREBASE_PROJECT_ID": "@firebase_project_id",
+    "PAYPAL_CLIENT_ID": "@paypal_client_id",
+    "OPENWEATHER_API_KEY": "@openweather_api_key"
+  }
+}

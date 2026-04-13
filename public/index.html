@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videojuegos Ventas - Inicio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-gamepad"></i> Videojuegos Ventas
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="#inicio" class="nav-link active" data-page="home">🏠 Inicio</a></li>
+        <li class="nav-item"><a href="#busqueda" class="nav-link" data-page="search">🗺️ Búsqueda</a></li>
+        <li class="nav-item"><a href="#productos" class="nav-link" data-page="products">🎮 Productos</a></li>
+        <li class="nav-item"><a href="#acerca" class="nav-link" data-page="about">ℹ️ Acerca de</a></li>
+        <li class="nav-item" id="auth-menu">
+          <a href="#login" class="nav-link" data-page="login">👤 Login</a>
+        </li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Home Page -->
+    <section id="home" class="page active">
+      <div class="container">
+        <div class="hero">
+          <h1>🎮 Bienvenido a Videojuegos Ventas</h1>
+          <p>Tu tienda de videojuegos digital de confianza</p>
+        </div>
+
+        <!-- Geolocation & Weather -->
+        <div class="info-section">
+          <div class="weather-card">
+            <h3>📍 Tu Ubicación</h3>
+            <div id="location-info">
+              <p>Obteniendo ubicación...</p>
+            </div>
+          </div>
+
+          <div class="weather-card">
+            <h3>☀️ Clima</h3>
+            <div id="weather-info">
+              <p>Cargando clima...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="featured-section">
+          <h2>🏆 Productos Destacados</h2>
+          <div id="featured-products" class="products-grid">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Page -->
+    <section id="search" class="page">
+      <div class="container">
+        <h1>🗺️ Búsqueda de Ubicaciones Cercanas</h1>
+        <div id="map-search" style="height: 500px; border-radius: 10px; margin: 20px 0;"></div>
+        <div class="search-panel">
+          <h3>Información del Mapa</h3>
+          <div id="search-info">
+            <p>Haz zoom en el mapa y busca lugares cercanos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Page -->
+    <section id="products" class="page">
+      <div class="container">
+        <h1>🎮 Catálogo de Productos</h1>
+        <div id="all-products" class="products-grid">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+      <div class="container">
+        <h1>ℹ️ Acerca de Nosotros</h1>
+        <div class="about-content">
+          <div class="about-text">
+            <h2>Sobre Videojuegos Ventas</h2>
+            <p>Somos una tienda digital especializada en la venta de copias autorizadas de los mejores videojuegos del mercado. Nos dedicamos a ofrecer la mejor experiencia de compra con:</p>
+            <ul>
+              <li>✅ Productos auténticos y de calidad</li>
+              <li>✅ Entrega rápida y segura</li>
+              <li>✅ Atención al cliente 24/7</li>
+              <li>✅ Garantía de satisfacción</li>
+              <li>✅ Múltiples formas de pago</li>
+            </ul>
+          </div>
+
+          <div class="contact-info">
+            <h3>📞 Información de Contacto</h3>
+            <p><strong>Email:</strong> info@videojuegosventas.com</p>
+            <p><strong>Teléfono:</strong> +34 612 345 678</p>
+            <p><strong>Dirección:</strong> Calle del Juego 123, Madrid 28001, España</p>
+            <p><strong>Horario:</strong> Lunes a Viernes: 9:00 - 18:00</p>
+          </div>
+        </div>
+
+        <div class="company-map">
+          <h3>📍 Ubicación de Nuestra Empresa</h3>
+          <div id="map-company" style="height: 400px; border-radius: 10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+      <div class="container auth-container">
+        <div class="auth-box">
+          <h1>Iniciar Sesión</h1>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email:</label>
+              <input type="email" id="login-email" required placeholder="tu@email.com">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Contraseña:</label>
+              <input type="password" id="login-password" required placeholder="Tu contraseña">
+            </div>
+            <button type="submit" class="btn-primary">Iniciar Sesión</button>
+            <p class="auth-toggle">¿No tienes cuenta? <a href="#" onclick="switchAuth(event)">Regístrate</a></p>
+          </form>
+        </div>
+
+        <div class="auth-box hidden" id="register-box">
+          <h1>Registrarse</h1>
+          <form id="register-form">
+            <div class="form-group">
+              <label for="register-name">Nombre:</label>
+              <input type="text" id="register-name" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email:</label>
+              <input type="email" id="register-email" required placeholder="tu@email.com">
+            </div>
+            <div class="form-group">
+              <label for="register-password">Contraseña:</label>
+              <input type="password" id="register-password" required placeholder="Tu contraseña">
+            </div>
+            <button type="submit" class="btn-primary">Registrarse</button>
+            <p class="auth-toggle">¿Ya tienes cuenta? <a href="#" onclick="switchAuth(event)">Inicia sesión</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2024 Videojuegos Ventas. Todos los derechos reservados.</p>
+      <p>Hecho con ❤️ por un desarrollador web apasionado</p>
+    </div>
+  </footer>
+
+  <!-- Modal for Product Details -->
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="product-details"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <!-- Firebase SDK (compat version - proporciona objeto global 'firebase') -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  
+  <!-- Leaflet para Mapas -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Axios para HTTP requests -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  
+  <!-- Configuración Firebase -->
+  <script src="js/firebase-config.js"></script>
+  
+  <!-- Aplicación principal -->
+  <script src="js/app.js"></script>
+</body>
+</html>
